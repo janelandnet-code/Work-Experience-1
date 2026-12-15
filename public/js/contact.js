@@ -1,6 +1,10 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 
+// Record when the form loaded. The server uses this to drop submissions
+// that come back too quickly to have been typed by a person.
+document.getElementById('loaded-at').value = Date.now();
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
@@ -10,6 +14,7 @@ form.addEventListener('submit', async (event) => {
   statusEl.className = 'form-status';
 
   const data = Object.fromEntries(new FormData(form));
+  data.submittedAt = Date.now();
 
   try {
     const response = await fetch('/contact', {
